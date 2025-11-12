@@ -1,0 +1,4607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sambic BioPack Industries | Sustainable Paper Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a7d3e;
+            --primary-dark: #0f5c2b;
+            --primary-light: #2ecc71;
+            --primary-lighter: #81e6a3;
+            --secondary: #f8f9fa;
+            --accent: #ffc107;
+            --accent-dark: #ff8f00;
+            --text: #2d3748;
+            --light-text: #718096;
+            --white: #ffffff;
+            --dark: #1a202c;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 25px 50px rgba(0, 0, 0, 0.15);
+            --transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            --gradient-light: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--white);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 15px rgba(26, 125, 62, 0.1);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--light-text);
+            font-size: 1.1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 28px;
+            background: var(--gradient);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-size: 0.85rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transform: translateY(0);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.8s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--gradient);
+            color: var(--white);
+        }
+
+        .btn-accent {
+            background: var(--gradient-accent);
+        }
+
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .logo:hover .logo-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-sub {
+            font-size: 0.7rem;
+            color: var(--light-text);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links li a {
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .nav-links li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links li a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links li a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links li a.active {
+            color: var(--primary);
+        }
+
+        .nav-links li a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+            transition: var(--transition);
+        }
+
+        .mobile-menu:hover {
+            transform: scale(1.1);
+        }
+
+        /* Page Styles */
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+            flex: 1;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section - FIXED SPACING */
+        .hero {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 180px 0 80px;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .home-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1420593248178-d88870618ca0?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bmF0dXJhbHxlbnwwfHwwfHx8MA%3D%3D&fm=jpg&q=60&w=3000');
+            background-size: cover;
+            background-position: center;
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+            animation: slideInRight 1.5s ease-out;
+        }
+
+        .hero-content {
+            max-width: 550px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease-out 0.5s both;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            animation: fadeInUp 1.2s ease-out 0.7s both;
+            margin-bottom: 40px;
+        }
+
+        /* Login/Signup Panel */
+        .auth-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 450px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            z-index: 10001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .auth-panel.active {
+            display: flex;
+        }
+        
+        .auth-header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .auth-header h2 {
+            margin: 0;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .auth-header h2::after {
+            display: none;
+        }
+        
+        .close-auth {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-auth:hover {
+            transform: scale(1.2);
+        }
+        
+        .auth-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .auth-tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+        
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--light-text);
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            font-size: 0.9rem;
+        }
+        
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .auth-tab:hover {
+            color: var(--primary);
+        }
+        
+        .auth-tab-content {
+            display: none;
+        }
+        
+        .auth-tab-content.active {
+            display: block;
+        }
+        
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            background: var(--white);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26, 125, 62, 0.1);
+        }
+        
+        .auth-footer {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+        
+        .auth-footer a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Sustainability Logo Section - FIXED SPACING */
+        .sustainability-section {
+            margin: 50px 0 30px;
+            animation: fadeInUp 1.2s ease-out 0.9s both;
+        }
+
+        .sustainability-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.8rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .sustainability-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .sustainability-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 180px;
+            transition: var(--transition);
+        }
+
+        .sustainability-icon {
+            width: 120px;
+            height: 120px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sustainability-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+            border-radius: 50%;
+        }
+
+        .sustainability-icon:hover::before {
+            opacity: 0.1;
+        }
+
+        .sustainability-icon:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .sustainability-icon i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            z-index: 2;
+            position: relative;
+        }
+
+        .sustainability-name {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .sustainability-desc {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Product Showcase - FIXED SPACING */
+        .product-showcase {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0 0;
+            flex-wrap: wrap;
+        }
+
+        .product-item {
+            text-align: center;
+            max-width: 200px;
+            animation: fadeInUp 1s ease-out 1.1s both;
+            position: relative;
+        }
+
+        .product-image {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 15px;
+            border: 6px solid var(--white);
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: var(--gradient);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .product-image:hover::before {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        .product-image:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .product-name {
+            font-weight: 700;
+            color: var(--text);
+            font-size: 1.1rem;
+            margin-top: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .product-name::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .product-item:hover .product-name::after {
+            width: 100%;
+        }
+
+        /* About Section - FIXED SPACING */
+        .about {
+            background-color: var(--white);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+
+        .about::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--primary-lighter) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .about-text {
+            animation: fadeInLeft 1.2s ease-out;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInRight 1.2s ease-out;
+            transform: perspective(1000px) rotateY(-10deg) rotateX(5deg);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .about-image:hover::before {
+            opacity: 0.1;
+        }
+
+        .about-image:hover {
+            transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Products Section - FIXED SPACING */
+        .products {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+
+        .products::before {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, var(--primary-light) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+            animation: pulse 10s ease-in-out infinite reverse;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Fixed Product Card Layout */
+        .product-card {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 24px;
+            align-items: center;
+            background-color: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        .product-card.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Product image container: keep square using aspect-ratio */
+        .product-image-square {
+            width: 100%;
+            max-width: 220px;
+            aspect-ratio: 1 / 1; /* strict square */
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            display: block;
+            margin: 20px;
+            border-radius: 12px;
+            flex: 0 0 220px;
+            align-self: center;
+        }
+
+        .product-image-square::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.06));
+            pointer-events: none;
+        }
+
+        .product-image-square img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            display: block;
+        }
+
+        .product-card:hover .product-image-square img {
+            transform: scale(1.08);
+        }
+
+        /* Ensure product-info fills remaining column */
+        .product-info {
+            padding: 30px;
+            display: block;
+        }
+
+        /* Responsive: stack image above text on small screens */
+        @media (max-width: 768px) {
+            .product-card {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+            }
+            .product-image-square {
+                margin: 20px auto 0;
+                max-width: 85%;
+            }
+            .product-info {
+                padding: 20px;
+            }
+        }
+
+        .product-info h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        /* Product Categories */
+        .product-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            background: var(--white);
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .category-btn.active, .category-btn:hover {
+            background: var(--gradient);
+            color: var(--white);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .category-content {
+            display: none;
+        }
+
+        .category-content.active {
+            display: block;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Features Section - FIXED SPACING */
+        .features {
+            background: var(--gradient);
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none"><path fill="%230f5c2b" opacity="0.1" d="M0,0 L1000,0 L1000,1000 L0,1000 Z"/></svg>');
+            background-size: cover;
+        }
+
+        .features h2 {
+            color: var(--white);
+        }
+
+        .features h2::after {
+            background: var(--gradient-accent);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 40px 25px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out;
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        .feature-card.animated {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .feature-card h3 {
+            color: var(--white);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .feature-card p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        /* Contact Section - FIXED SPACING */
+        .contact {
+            background-color: var(--white);
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, var(--primary-lighter) 0%, transparent 70%);
+            opacity: 0.1;
+            border-radius: 50%;
+            animation: pulse 12s ease-in-out infinite;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-info {
+            animation: fadeInLeft 1.2s ease-out;
+        }
+
+        .contact-form {
+            animation: fadeInRight 1.2s ease-out;
+        }
+
+        .contact-details {
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .map-container {
+            margin-top: 40px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+        }
+
+        .map-container:hover {
+            transform: translateY(-8px);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26, 125, 62, 0.1);
+            transform: translateY(-2px);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-message {
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .form-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .form-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Order Form Styles */
+        .order-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        
+        .order-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .order-summary {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            box-shadow: var(--shadow);
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .summary-total {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary);
+        }
+
+        /* Cart Section Styles */
+        .cart-section {
+            background: #f8f9fa;
+            padding: 180px 0 80px;
+            min-height: 100vh;
+        }
+
+        .cart-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .cart-header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .cart-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .cart-items {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto auto;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: center;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details h4 {
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        .cart-item-details p {
+            margin: 0;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #e2e8f0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+            padding: 5px;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .cart-item-remove {
+            color: #e74c3c;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-item-remove:hover {
+            transform: scale(1.2);
+        }
+
+        .cart-summary {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            height: fit-content;
+        }
+
+        .cart-summary h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .summary-total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            color: var(--light-text);
+        }
+
+        .empty-cart i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #e2e8f0;
+        }
+
+        /* Payment Section Styles */
+        .payment-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .payment-method.active {
+            border-color: var(--primary);
+            background: rgba(26, 125, 62, 0.05);
+        }
+
+        .payment-method i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .payment-form {
+            margin-top: 20px;
+        }
+
+        .payment-details {
+            display: none;
+        }
+
+        .payment-details.active {
+            display: block;
+        }
+
+        /* Order History Styles */
+        .order-history {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .order-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .order-card:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .order-status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-processing {
+            background: #cce7ff;
+            color: #004085;
+        }
+
+        .status-shipped {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .status-delivered {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .order-items {
+            margin-bottom: 15px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Footer - FIXED with proper gap below copyright */
+        footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 60px 0 0;
+            position: relative;
+            overflow: hidden;
+            margin-top: auto;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+            opacity: 0.05;
+            border-radius: 50%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #a0aec0;
+            transition: var(--transition);
+            display: inline-block;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            transform: translateX(8px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #2d3748;
+            border-radius: 50%;
+            transition: var(--transition);
+            color: var(--white);
+            font-size: 1.1rem;
+        }
+
+        .social-links a:hover {
+            background: var(--gradient);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+       
+.copyright {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid #2d3748;
+    color: #a0aec0;
+    font-size: 0.9rem;
+    width: 100%;
+    background-color: #1a202c; /* optional */
+}
+        /* AI Chat Box Styles - WHITE THEME */
+        .chat-widget {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 9999;
+        }
+        
+        .chat-button {
+            width: 60px;
+            height: 60px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            animation: pulse 2s infinite;
+            border: 2px solid var(--primary-light);
+        }
+        
+        .chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background: var(--primary-light);
+            color: white;
+        }
+        
+        .chat-container {
+            position: absolute;
+            bottom: 75px;
+            right: 0;
+            width: 350px;
+            height: 450px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            transition: var(--transition);
+            border: 2px solid var(--primary-light);
+        }
+        
+        .chat-container.active {
+            display: flex;
+            animation: fadeInUp 0.5s ease-out;
+        }
+        
+        .chat-header {
+            background: var(--white);
+            color: var(--primary);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .chat-header h3 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .chat-header h3::after {
+            display: none;
+        }
+        
+        .close-chat {
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-chat:hover {
+            transform: scale(1.2);
+            color: var(--primary-dark);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f8f9fa;
+        }
+        
+        .message {
+            max-width: 80%;
+            padding: 10px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .bot-message {
+            background: var(--white);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            color: var(--text);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .user-message {
+            background: var(--gradient);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 12px;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            outline: none;
+            font-family: inherit;
+            background: #f8f9fa;
+            font-size: 0.9rem;
+        }
+        
+        .chat-input button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-left: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .chat-input button:hover {
+            transform: scale(1.1);
+        }
+        
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: var(--white);
+            padding: 10px 15px;
+            border-radius: 15px;
+            border-bottom-left-radius: 5px;
+            font-style: italic;
+            color: var(--light-text);
+            border: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+        
+        .typing-indicator.active {
+            display: block;
+        }
+        
+        /* Admin Panel Styles */
+        .admin-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 1000px;
+            height: 80vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .admin-panel.active {
+            display: flex;
+        }
+        
+        .admin-header {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-header h2 {
+            margin: 0;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .admin-header h2::after {
+            display: none;
+        }
+        
+        .close-admin {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-admin:hover {
+            transform: scale(1.2);
+        }
+        
+        .admin-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .admin-tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .admin-tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--light-text);
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            font-size: 0.9rem;
+        }
+        
+        .admin-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .admin-tab:hover {
+            color: var(--primary);
+        }
+        
+        .admin-tab-content {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .admin-tab-content.active {
+            display: block;
+        }
+        
+        .admin-login {
+            max-width: 350px;
+            margin: 0 auto;
+            padding: 30px 0;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .admin-table th, .admin-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .admin-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .admin-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+        
+        .view-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .edit-btn {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        
+        .admin-form {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+        
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        
+        .stat-label {
+            color: var(--light-text);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 9999;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .admin-access {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 9999;
+        }
+        
+        .admin-access-btn {
+            padding: 10px 18px;
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .admin-access-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Staff Panel Styles */
+        .staff-panel {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 800px;
+            height: 70vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .staff-panel.active {
+            display: flex;
+        }
+        
+        .staff-header {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .staff-header h2 {
+            margin: 0;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .staff-header h2::after {
+            display: none;
+        }
+        
+        .close-staff {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-staff:hover {
+            transform: scale(1.2);
+        }
+        
+        .staff-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .staff-tabs {
+            display: flex;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .staff-tab {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--light-text);
+            transition: var(--transition);
+            border-bottom: 3px solid transparent;
+            font-size: 0.9rem;
+        }
+        
+        .staff-tab.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+        
+        .staff-tab:hover {
+            color: var(--primary);
+        }
+        
+        .staff-tab-content {
+            display: none;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .staff-tab-content.active {
+            display: block;
+        }
+        
+        .attendance-controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .attendance-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .check-in-btn {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .check-out-btn {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .attendance-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        .attendance-status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .status-present {
+            background: var(--primary);
+        }
+        
+        .status-absent {
+            background: #e74c3c;
+        }
+        
+        /* Modal for inquiry details */
+        .inquiry-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            z-index: 10001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .inquiry-modal.active {
+            display: flex;
+        }
+        
+        .modal-header {
+            background: var(--gradient);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin: 0;
+            color: white;
+            font-size: 1.3rem;
+        }
+        
+        .modal-header h3::after {
+            display: none;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            transform: scale(1.2);
+        }
+        
+        .modal-content {
+            padding: 25px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        
+        .inquiry-detail {
+            margin-bottom: 15px;
+        }
+        
+        .inquiry-detail label {
+            font-weight: 600;
+            color: var(--text);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .inquiry-detail p {
+            margin: 0;
+            padding: 8px 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* NEW: Order Notification Styles */
+        .order-notification {
+            position: fixed;
+            top: 100px;
+            right: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow-lg);
+            padding: 15px;
+            z-index: 10002;
+            display: none;
+            align-items: center;
+            gap: 15px;
+            max-width: 350px;
+            border-left: 4px solid var(--primary);
+            animation: slideInRight 0.5s ease-out;
+        }
+        
+        .order-notification.active {
+            display: flex;
+        }
+        
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .notification-content h4 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .notification-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+        
+        .close-notification {
+            background: none;
+            border: none;
+            color: var(--light-text);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* NEW: Currency Display */
+        .currency-display {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 5px;
+        }
+        
+        .usd-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .npr-price {
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        /* Signup Page Styles */
+        .signup-page {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 10002;
+            overflow-y: auto;
+        }
+        
+        .signup-page.active {
+            display: block;
+        }
+        
+        .signup-header {
+            background: var(--gradient);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .signup-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+        
+        .signup-form {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            padding: 40px;
+        }
+        
+        .signup-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .signup-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--light-text);
+        }
+        
+        .signup-footer a {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.15;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0.1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* New Enhanced Animations */
+        @keyframes morph {
+            0% {
+                border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+            }
+            50% {
+                border-radius: 30% 60% 70% 40%/50% 60% 30% 60%;
+            }
+            100% {
+                border-radius: 60% 40% 30% 70%/60% 30% 70% 40%;
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-15px);
+            }
+            60% {
+                transform: translateY(-8px);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            10%, 30%, 50%, 70%, 90% {
+                transform: translateX(-5px);
+            }
+            20%, 40%, 60%, 80% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* Enhanced Animations */
+        .enhanced-animation {
+            animation-duration: 1.2s;
+            animation-fill-mode: both;
+        }
+
+        .morph-animation {
+            animation: morph 8s ease-in-out infinite;
+        }
+
+        .rotate-animation {
+            animation: rotate 20s linear infinite;
+        }
+
+        .bounce-animation {
+            animation: bounce 2s infinite;
+        }
+
+        .shake-animation {
+            animation: shake 0.5s;
+        }
+
+        .stagger-animation {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .stagger-animation:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-animation:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-animation:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-animation:nth-child(4) { animation-delay: 0.4s; }
+        .stagger-animation:nth-child(5) { animation-delay: 0.5s; }
+
+        /* Particle Animation */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary-light);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 15s infinite linear;
+        }
+
+        /* Staff Access Button */
+        .staff-access {
+            position: fixed;
+            bottom: 25px;
+            left: 180px;
+            z-index: 9999;
+        }
+        
+        .staff-access-btn {
+            padding: 10px 18px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .staff-access-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Cart Icon in Header */
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .about-content, .contact-content {
+                gap: 50px;
+            }
+
+            .cart-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-methods {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            
+            .home-hero::before {
+                width: 100%;
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+                opacity: 0.3;
+            }
+            
+            .hero-content {
+                max-width: 100%;
+                text-align: center;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .sustainability-logo {
+                gap: 30px;
+            }
+            
+            .staff-access {
+                left: 25px;
+                bottom: 80px;
+            }
+
+            .cart-item {
+                grid-template-columns: 80px 1fr auto;
+            }
+
+            .cart-item-price {
+                grid-column: 2;
+                grid-row: 2;
+                text-align: right;
+            }
+
+            .cart-item-quantity {
+                grid-column: 3;
+                grid-row: 2;
+            }
+
+            .cart-item-remove {
+                grid-column: 3;
+                grid-row: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 12px 0;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow-lg);
+                border-radius: 0 0 20px 20px;
+                gap: 15px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero {
+                margin-top: 60px;
+                padding: 140px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-showcase {
+                gap: 25px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .product-categories {
+                gap: 8px;
+            }
+            
+            .category-btn {
+                padding: 8px 18px;
+                font-size: 0.85rem;
+            }
+            
+            .sustainability-logo {
+                gap: 25px;
+            }
+            
+            .sustainability-icon {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .sustainability-icon i {
+                font-size: 2.5rem;
+            }
+            
+            .chat-container {
+                width: 90vw;
+                height: 65vh;
+                right: 5vw;
+            }
+            
+            .admin-panel, .staff-panel {
+                width: 95%;
+                height: 85vh;
+            }
+            
+            .admin-access, .staff-access {
+                bottom: 15px;
+                left: 15px;
+            }
+            
+            .admin-access-btn, .staff-access-btn {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            .staff-access {
+                bottom: 80px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-tabs, .staff-tabs {
+                flex-direction: column;
+            }
+            
+            .attendance-controls {
+                flex-direction: column;
+            }
+
+            .cart-item {
+                grid-template-columns: 60px 1fr;
+                gap: 10px;
+            }
+
+            .cart-item-image {
+                width: 60px;
+                height: 60px;
+            }
+
+            .cart-item-details h4 {
+                font-size: 1rem;
+            }
+
+            .cart-item-price, .cart-item-quantity, .cart-item-remove {
+                grid-column: 2;
+            }
+
+            .cart-item-price {
+                grid-row: 2;
+                text-align: left;
+            }
+
+            .cart-item-quantity {
+                grid-row: 3;
+            }
+
+            .cart-item-remove {
+                grid-row: 4;
+                justify-self: start;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .signup-form {
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 120px 0 40px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .product-showcase {
+                gap: 20px;
+            }
+            
+            .product-item {
+                max-width: 140px;
+            }
+            
+            .product-image {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .chat-widget {
+                bottom: 15px;
+                right: 15px;
+            }
+            
+            .chat-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+            
+            .admin-table {
+                font-size: 0.85rem;
+            }
+            
+            .admin-table th, .admin-table td {
+                padding: 8px 4px;
+            }
+            
+            .sustainability-logo {
+                gap: 15px;
+            }
+            
+            .sustainability-item {
+                max-width: 130px;
+            }
+            
+            .sustainability-icon {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .sustainability-icon i {
+                font-size: 2rem;
+            }
+            
+            .sustainability-name {
+                font-size: 1rem;
+            }
+            
+            .sustainability-desc {
+                font-size: 0.85rem;
+            }
+
+            .cart-container {
+                padding: 0 10px;
+            }
+
+            .cart-items, .cart-summary {
+                padding: 15px;
+            }
+            
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-notification {
+                right: 10px;
+                left: 10px;
+                max-width: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <div class="logo-icon morph-animation">SB</div>
+                    <div class="logo-text">
+                        <div class="logo-main">Sambic</div>
+                        <div class="logo-sub">BIOPACK INDUSTRIES</div>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                    <li><a href="#" class="nav-link" data-page="products">Products</a></li>
+                    <li><a href="#" class="nav-link" data-page="cart">Cart <span id="cartCount">0</span></a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    <li><a href="#" class="btn btn-outline" id="loginBtn">Login</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Panel -->
+    <div class="auth-panel" id="authPanel">
+        <div class="auth-header">
+            <h2>Welcome to Sambic BioPack</h2>
+            <button class="close-auth" id="closeAuth">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="auth-content">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+            </div>
+            
+            <div class="auth-tab-content active" id="loginTab">
+                <form class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn">Login</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="openSignupPage">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div class="signup-page" id="signupPage">
+        <div class="signup-header">
+            <h1>Create Your Account</h1>
+            <p>Join Sambic BioPack Industries today</p>
+        </div>
+        <div class="signup-container">
+            <div class="signup-form">
+                <h2 class="signup-title">Sign Up</h2>
+                <form class="auth-form" id="fullSignupForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullFirstName">First Name</label>
+                            <input type="text" id="fullFirstName" class="form-control" placeholder="First Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="fullLastName">Last Name</label>
+                            <input type="text" id="fullLastName" class="form-control" placeholder="Last Name" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fullEmail">Email Address</label>
+                        <input type="email" id="fullEmail" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fullPhone">Phone Number</label>
+                        <div style="display: flex; gap: 10px;">
+                            <select class="form-control country-code" id="fullCountryCode" style="flex: 0 0 120px;">
+                                <option value="+977">+977 (NP)</option>
+                                <option value="+1">+1 (US)</option>
+                                <option value="+44">+44 (UK)</option>
+                                <option value="+91">+91 (IN)</option>
+                                <option value="+86">+86 (CN)</option>
+                            </select>
+                            <input type="tel" id="fullPhone" class="form-control" placeholder="Phone Number" required style="flex: 1;">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fullPassword">Password</label>
+                        <input type="password" id="fullPassword" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="fullConfirmPassword">Confirm Password</label>
+                        <input type="password" id="fullConfirmPassword" class="form-control" placeholder="Confirm your password" required>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+                </form>
+                <div class="signup-footer">
+                    <p>Already have an account? <a href="#" id="closeSignupPage">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="hero home-hero">
+            <div class="particles" id="particles"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Premium Paper Products Crafted with Purpose</h1>
+                    <p>Sambic BioPack Industries leads the way in sustainable paper product manufacturing, combining innovative design with environmental responsibility.</p>
+                    <div class="hero-buttons">
+                        <a href="#" class="btn bounce-animation nav-link" data-page="products">Explore Products</a>
+                        <a href="#" class="btn btn-outline nav-link" data-page="contact">Request Samples</a>
+                    </div>
+                    
+                    <!-- Sustainability Logo Section -->
+                    <div class="sustainability-section">
+                        <div class="sustainability-title">Our Commitment to Sustainability</div>
+                        <div class="sustainability-logo">
+                            <div class="sustainability-item stagger-animation">
+                                <div class="sustainability-icon morph-animation">
+                                    <i class="fas fa-recycle"></i>
+                                </div>
+                                <div class="sustainability-name">Recycle</div>
+                                <div class="sustainability-desc">Using recycled materials in our production process</div>
+                            </div>
+                            <div class="sustainability-item stagger-animation">
+                                <div class="sustainability-icon morph-animation">
+                                    <i class="fas fa-redo"></i>
+                                </div>
+                                <div class="sustainability-name">Reuse</div>
+                                <div class="sustainability-desc">Creating durable products designed for multiple uses</div>
+                            </div>
+                            <div class="sustainability-item stagger-animation">
+                                <div class="sustainability-icon morph-animation">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="sustainability-name">Reduce</div>
+                                <div class="sustainability-desc">Minimizing waste through efficient manufacturing</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Product Showcase -->
+                    <div class="product-showcase">
+                        <div class="product-item stagger-animation">
+                            <div class="product-image morph-animation">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8iwVJRLuVUtuuzwXTckrv82AipRBGz2ONig&s" alt="Paper Cups">
+                            </div>
+                            <div class="product-name">Paper Cups</div>
+                        </div>
+                        <div class="product-item stagger-animation">
+                            <div class="product-image morph-animation">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrNFXz_hUfsRI0RjaQJCyIbxOyKaBcsNRM3g&s" alt="Straws">
+                            </div>
+                            <div class="product-name">Straws</div>
+                        </div>
+                        <div class="product-item stagger-animation">
+                            <div class="product-image morph-animation">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ9_1xlY6nu_e_3mqFokKMqViiv9_T3aTe9A&s" alt="Tissue Paper">
+                            </div>
+                            <div class="product-name">Tissue Paper</div>
+                        </div>
+                        <div class="product-item stagger-animation">
+                            <div class="product-image morph-animation">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRWIdM9TOzUst_GjGWmKUpfn9NzWqfk-7p7A&s" alt="Plastic Plates">
+                            </div>
+                            <div class="product-name">Plastic Plates</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Why Choose Sambic BioPack?</h2>
+                    <p>Our commitment to excellence and sustainability sets us apart in the paper packaging industry.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card enhanced-animation">
+                        <div class="feature-icon rotate-animation">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Eco-Friendly Materials</h3>
+                        <p>All our products are made from sustainably sourced, biodegradable materials that minimize environmental impact.</p>
+                    </div>
+                    <div class="feature-card enhanced-animation">
+                        <div class="feature-icon rotate-animation">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h3>Leak-Proof Design</h3>
+                        <p>Advanced lining technology ensures our cups are completely leak-proof while maintaining beverage temperature.</p>
+                    </div>
+                    <div class="feature-card enhanced-animation">
+                        <div class="feature-icon rotate-animation">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Custom Branding</h3>
+                        <p>High-quality printing services to showcase your brand with vibrant, durable designs that make an impression.</p>
+                    </div>
+                    <div class="feature-card enhanced-animation">
+                        <div class="feature-icon rotate-animation">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h3>Premium Quality</h3>
+                        <p>Rigorous quality control processes ensure every product meets the highest standards of durability and performance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page">
+        <section class="hero">
+            <div class="container text-center">
+                <h1>About Us</h1>
+                <p>Learn more about our company's history, mission, and values</p>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-image enhanced-animation">
+                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8cGFwZXIlMjBwcm9kdWN0aW9ufGVufDB8fDB8fHww&auto=format&fit=crop&w=500&q=60" alt="Paper Product Manufacturing">
+                    </div>
+                    <div class="about-text enhanced-animation">
+                        <h2>Business Profile</h2>
+                        <p>Sambic BioPack Industries is a leading manufacturer of premium paper products with operations spanning from our headquarters in Lokanthali, Bhaktapur, Nepal to international markets.</p>
+                        <p>We specialize in creating innovative paper solutions that don't compromise on quality or sustainability. Our state-of-the-art manufacturing facilities utilize cutting-edge technology to produce products that meet the highest standards of durability and environmental responsibility.</p>
+                        
+                        <h3>Our Vision</h3>
+                        <p>To become the leading sustainable packaging solution provider in South Asia, recognized for innovation, quality, and environmental stewardship.</p>
+                        
+                        <h3>Our Mission</h3>
+                        <p>To deliver high-quality, eco-friendly paper products that meet our customers' needs while minimizing environmental impact through sustainable practices.</p>
+                        
+                        <h3>Our Values</h3>
+                        <p>Sustainability, Quality, Innovation, Customer Focus, and Integrity guide every decision we make and every product we create.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text enhanced-animation">
+                        <h2>Our Story</h2>
+                        <p>Sambic BioPack Industries was founded in 2025 with a vision to revolutionize the paper packaging industry through sustainable practices and innovative solutions. Our journey began in Lokanthali, Bhaktapur, Nepal, where we established our first manufacturing facility.</p>
+                        <p>Over the years, we've expanded our operations to serve international markets while maintaining our commitment to environmental responsibility and quality craftsmanship.</p>
+                        <p>Today, we're proud to be a leading manufacturer of eco-friendly paper products, serving businesses across Asia, Europe, and North America.</p>
+                    </div>
+                    <div class="about-image enhanced-animation">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8b2ZmaWNlJTIwdGVhbXxlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=500&q=60" alt="Our Story">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="products" class="page">
+        <section class="hero">
+            <div class="container text-center">
+                <h1>Our Products</h1>
+                <p>Discover our diverse range of high-quality disposable products</p>
+            </div>
+        </section>
+
+        <section class="products">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Premium Product Collection</h2>
+                    <p>Explore our comprehensive range of eco-friendly paper and plastic products</p>
+                </div>
+                
+                <div class="product-categories">
+                    <button class="category-btn active" data-category="paper-cups">Paper Cups</button>
+                    <button class="category-btn" data-category="straws">Straws</button>
+                    <button class="category-btn" data-category="tissue-paper">Tissue Paper</button>
+                    <button class="category-btn" data-category="plastic-plates">Plastic Plates</button>
+                </div>
+                
+                <!-- Paper Cups Category -->
+                <div class="category-content active" id="paper-cups">
+                    <div class="products-grid">
+                        <div class="product-card enhanced-animation">
+                            <div class="product-image-square">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8iwVJRLuVUtuuzwXTckrv82AipRBGz2ONig&s" alt="Paper Cups">
+                            </div>
+                            <div class="product-info">
+                                <h3>Paper Cups</h3>
+                                <p>High-quality paper cups available in various sizes and designs. Perfect for hot and cold beverages with custom printing options for branding.</p>
+                                <div class="currency-display">
+                                    <span class="usd-price">$12.99</span>
+                                    <span class="npr-price">(NPR 1,699)</span>
+                                </div>
+                                <div class="order-form">
+                                    <h4>Order Details</h4>
+                                    <div class="order-options">
+                                        <div class="form-group">
+                                            <label for="productCode">Product Code</label>
+                                            <input type="text" id="productCode" class="form-control" value="SB-PC001" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="size">Size</label>
+                                            <select id="size" class="form-control">
+                                                <option value="small">Small (8oz)</option>
+                                                <option value="medium">Medium (12oz)</option>
+                                                <option value="large">Large (16oz)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="color">Color</label>
+                                            <select id="color" class="form-control">
+                                                <option value="white">White</option>
+                                                <option value="kraft">Kraft</option>
+                                                <option value="custom">Custom Print</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="diameter">Diameter (cm)</label>
+                                            <input type="number" id="diameter" class="form-control" value="8" min="6" max="12">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="minQuantity">Minimum Quantity</label>
+                                            <input type="number" id="minQuantity" class="form-control" value="1000" min="1000" step="500">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="stock">In Stock</label>
+                                            <input type="text" id="stock" class="form-control" value="Yes" readonly>
+                                        </div>
+                                    </div>
+                                    <button class="btn" style="width: 100%;" onclick="addToCart('Paper Cups', 'SB-PC001', 12.99, 1699)">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Straws Category -->
+                <div class="category-content" id="straws">
+                    <div class="products-grid">
+                        <div class="product-card enhanced-animation">
+                            <div class="product-image-square">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrNFXz_hUfsRI0RjaQJCyIbxOyKaBcsNRM3g&s" alt="Paper Straws">
+                            </div>
+                            <div class="product-info">
+                                <h3>Paper Straws</h3>
+                                <p>Eco-friendly paper straws that maintain their structure in beverages. Available in various colors and custom printing options. Biodegradable and compostable.</p>
+                                <div class="currency-display">
+                                    <span class="usd-price">$8.99</span>
+                                    <span class="npr-price">(NPR 1,179)</span>
+                                </div>
+                                <div class="order-form">
+                                    <h4>Order Details</h4>
+                                    <div class="order-options">
+                                        <div class="form-group">
+                                            <label for="productCode2">Product Code</label>
+                                            <input type="text" id="productCode2" class="form-control" value="SB-PS002" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="size2">Size</label>
+                                            <select id="size2" class="form-control">
+                                                <option value="small">Small (6in)</option>
+                                                <option value="medium">Medium (8in)</option>
+                                                <option value="large">Large (10in)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="color2">Color</label>
+                                            <select id="color2" class="form-control">
+                                                <option value="white">White</option>
+                                                <option value="green">Green</option>
+                                                <option value="blue">Blue</option>
+                                                <option value="custom">Custom Print</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="diameter2">Diameter (mm)</label>
+                                            <input type="number" id="diameter2" class="form-control" value="6" min="4" max="10">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="minQuantity2">Minimum Quantity</label>
+                                            <input type="number" id="minQuantity2" class="form-control" value="5000" min="5000" step="1000">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="stock2">In Stock</label>
+                                            <input type="text" id="stock2" class="form-control" value="Yes" readonly>
+                                        </div>
+                                    </div>
+                                    <button class="btn" style="width: 100%;" onclick="addToCart('Paper Straws', 'SB-PS002', 8.99, 1179)">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tissue Paper Category -->
+                <div class="category-content" id="tissue-paper">
+                    <div class="products-grid">
+                        <div class="product-card enhanced-animation">
+                            <div class="product-image-square">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQ9_1xlY6nu_e_3mqFokKMqViiv9_T3aTe9A&s" alt="Tissue Paper">
+                            </div>
+                            <div class="product-info">
+                                <h3>Tissue Paper</h3>
+                                <p>Soft and absorbent tissue paper available in various colors and packaging options. Perfect for personal care, restaurants, and hospitality industries.</p>
+                                <div class="currency-display">
+                                    <span class="usd-price">$6.99</span>
+                                    <span class="npr-price">(NPR 915)</span>
+                                </div>
+                                <div class="order-form">
+                                    <h4>Order Details</h4>
+                                    <div class="order-options">
+                                        <div class="form-group">
+                                            <label for="productCode3">Product Code</label>
+                                            <input type="text" id="productCode3" class="form-control" value="SB-TP003" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="size3">Size</label>
+                                            <select id="size3" class="form-control">
+                                                <option value="small">Small (20x20cm)</option>
+                                                <option value="medium">Medium (25x25cm)</option>
+                                                <option value="large">Large (30x30cm)</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="color3">Color</label>
+                                            <select id="color3" class="form-control">
+                                                <option value="white">White</option>
+                                                <option value="pink">Pink</option>
+                                                <option value="blue">Blue</option>
+                                                <option value="custom">Custom Print</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="ply">Ply</label>
+                                            <select id="ply" class="form-control">
+                                                <option value="1-ply">1-Ply</option>
+                                                <option value="2-ply">2-Ply</option>
+                                                <option value="3-ply">3-Ply</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="minQuantity3">Minimum Quantity</label>
+                                            <input type="number" id="minQuantity3" class="form-control" value="2000" min="2000" step="500">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="stock3">In Stock</label>
+                                            <input type="text" id="stock3" class="form-control" value="Yes" readonly>
+                                        </div>
+                                    </div>
+                                    <button class="btn" style="width: 100%;" onclick="addToCart('Tissue Paper', 'SB-TP003', 6.99, 915)">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Plastic Plates Category -->
+                <div class="category-content" id="plastic-plates">
+                    <div class="products-grid">
+                        <div class="product-card enhanced-animation">
+                            <div class="product-image-square">
+                                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRWIdM9TOzUst_GjGWmKUpfn9NzWqfk-7p7A&s" alt="Plastic Plates">
+                            </div>
+                            <div class="product-info">
+                                <h3>Plastic Plates</h3>
+                                <p>Durable and elegant plastic plates perfect for parties, events, and catering services. Available in various sizes, colors, and designs.</p>
+                                <div class="currency-display">
+                                    <span class="usd-price">$15.99</span>
+                                    <span class="npr-price">(NPR 2,095)</span>
+                                </div>
+                                <div class="order-form">
+                                    <h4>Order Details</h4>
+                                    <div class="order-options">
+                                        <div class="form-group">
+                                            <label for="productCode4">Product Code</label>
+                                            <input type="text" id="productCode4" class="form-control" value="SB-PP004" readonly>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="size4">Size</label>
+                                            <select id="size4" class="form-control">
+                                                <option value="small">Small (6")</option>
+                                                <option value="medium">Medium (9")</option>
+                                                <option value="large">Large (12")</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="color4">Color</label>
+                                            <select id="color4" class="form-control">
+                                                <option value="white">White</option>
+                                                <option value="clear">Clear</option>
+                                                <option value="black">Black</option>
+                                                <option value="custom">Custom Color</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="material">Material</label>
+                                            <select id="material" class="form-control">
+                                                <option value="pp">Polypropylene (PP)</option>
+                                                <option value="ps">Polystyrene (PS)</option>
+                                                <option value="pet">PET</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="minQuantity4">Minimum Quantity</label>
+                                            <input type="number" id="minQuantity4" class="form-control" value="1000" min="1000" step="500">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="stock4">In Stock</label>
+                                            <input type="text" id="stock4" class="form-control" value="Yes" readonly>
+                                        </div>
+                                    </div>
+                                    <button class="btn" style="width: 100%;" onclick="addToCart('Plastic Plates', 'SB-PP004', 15.99, 2095)">Add to Cart</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Cart Page -->
+    <div id="cart" class="page">
+        <section class="cart-section">
+            <div class="cart-container">
+                <div class="cart-header">
+                    <h1>Your Shopping Cart</h1>
+                    <p>Review your items and proceed to checkout</p>
+                </div>
+                
+                <div class="cart-content">
+                    <div class="cart-items">
+                        <h2>Cart Items</h2>
+                        <div id="cartItemsContainer">
+                            <!-- Cart items will be dynamically added here -->
+                        </div>
+                        <div class="empty-cart" id="emptyCart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <h3>Your cart is empty</h3>
+                            <p>Add some products to your cart to see them here</p>
+                            <a href="#" class="btn nav-link" data-page="products">Browse Products</a>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="shipping">$5.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax:</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total:</span>
+                            <span id="total">$5.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Total in NPR:</span>
+                            <span id="totalNPR">NPR 0.00</span>
+                        </div>
+                        <button class="btn" style="width: 100%; margin-top: 20px;" id="checkoutBtn">Proceed to Checkout</button>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="clearCart()">Clear Cart</button>
+                    </div>
+                </div>
+                
+                <!-- Payment Section -->
+                <div class="payment-section" id="paymentSection" style="display: none;">
+                    <h3>Payment Method</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method active" data-method="card">
+                            <i class="fas fa-credit-card"></i>
+                            <p>Credit Card</p>
+                        </div>
+                        <div class="payment-method" data-method="paypal">
+                            <i class="fab fa-paypal"></i>
+                            <p>PayPal</p>
+                        </div>
+                        <div class="payment-method" data-method="esewa">
+                            <i class="fas fa-mobile-alt"></i>
+                            <p>eSewa</p>
+                        </div>
+                        <div class="payment-method" data-method="khalti">
+                            <i class="fas fa-wallet"></i>
+                            <p>Khalti</p>
+                        </div>
+                        <div class="payment-method" data-method="bank">
+                            <i class="fas fa-university"></i>
+                            <p>Bank Transfer</p>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-details active" id="cardDetails">
+                        <h4>Card Details</h4>
+                        <div class="form-group">
+                            <label for="cardNumber">Card Number</label>
+                            <input type="text" id="cardNumber" class="form-control" placeholder="1234 5678 9012 3456">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date</label>
+                                <input type="text" id="expiryDate" class="form-control" placeholder="MM/YY">
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" class="form-control" placeholder="123">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cardName">Name on Card</label>
+                            <input type="text" id="cardName" class="form-control" placeholder="John Doe">
+                        </div>
+                    </div>
+                    
+                    <div class="payment-details" id="paypalDetails">
+                        <h4>PayPal</h4>
+                        <p>You will be redirected to PayPal to complete your payment.</p>
+                    </div>
+                    
+                    <div class="payment-details" id="esewaDetails">
+                        <h4>eSewa Payment</h4>
+                        <p>Scan the QR code below or use eSewa ID to complete your payment:</p>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="width: 200px; height: 200px; background: #f5f5f5; margin: 0 auto; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                                <span style="color: #666;">eSewa QR Code</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="esewaId">eSewa ID</label>
+                            <input type="text" id="esewaId" class="form-control" placeholder="Enter your eSewa ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="esewaMobile">Mobile Number</label>
+                            <input type="text" id="esewaMobile" class="form-control" placeholder="Enter your mobile number">
+                        </div>
+                    </div>
+                    
+                    <div class="payment-details" id="khaltiDetails">
+                        <h4>Khalti Payment</h4>
+                        <p>Scan the QR code below or use Khalti ID to complete your payment:</p>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="width: 200px; height: 200px; background: #f5f5f5; margin: 0 auto; display: flex; align-items: center; justify-content: center; border-radius: 10px;">
+                                <span style="color: #666;">Khalti QR Code</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="khaltiId">Khalti ID</label>
+                            <input type="text" id="khaltiId" class="form-control" placeholder="Enter your Khalti ID">
+                        </div>
+                        <div class="form-group">
+                            <label for="khaltiMobile">Mobile Number</label>
+                            <input type="text" id="khaltiMobile" class="form-control" placeholder="Enter your mobile number">
+                        </div>
+                    </div>
+                    
+                    <div class="payment-details" id="bankDetails">
+                        <h4>Bank Transfer</h4>
+                        <p>Please transfer the amount to the following account:</p>
+                        <div class="form-group">
+                            <label>Bank Name:</label>
+                            <p>Sambic Bank</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Account Number:</label>
+                            <p>1234 5678 9012 3456</p>
+                        </div>
+                        <div class="form-group">
+                            <label>Account Name:</label>
+                            <p>Sambic BioPack Industries</p>
+                        </div>
+                    </div>
+                    
+                    <button class="btn" style="width: 100%; margin-top: 20px;" id="placeOrderBtn">Place Order</button>
+                </div>
+                
+                <!-- Order History -->
+                <div class="order-history" id="orderHistory" style="display: none;">
+                    <h3>Order History</h3>
+                    <div id="ordersContainer">
+                        <!-- Orders will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <section class="hero">
+            <div class="container text-center">
+                <h1>Contact Us</h1>
+                <p>Get in touch with us for inquiries, quotes, or collaborations</p>
+            </div>
+        </section>
+
+        <section class="contact">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Get In Touch</h2>
+                    <p>Ready to elevate your packaging needs with our premium products? Contact us today.</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info enhanced-animation">
+                        <h3>Contact Information</h3>
+                        <div class="contact-details">
+                            <div class="contact-item stagger-animation">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4>Headquarters</h4>
+                                    <p>Lokanthali, Bhaktapur<br>Nepal</p>
+                                </div>
+                            </div>
+                            <div class="contact-item stagger-animation">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <h4>International Contact</h4>
+                                    <p>+447821323334</p>
+                                    <h4>Domestic contact</h4>
+                                    <p>+977 980-7674741</p>
+                                </div>
+                            </div>
+                            <div class="contact-item stagger-animation">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>info@sambicbiopack.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-item stagger-animation">
+                                <div class="contact-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <h4>Business Hours</h4>
+                                    <p>Sunday-Friday: 9:00 AM - 6:00 PM<br>Saturday: Closed</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="map-container">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.789530372639!2d85.3521199753371!3d27.69384037618926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb1965c0b15a5d%3A0x6a4f21b3e0b1b8b8!2sLokanthali%2C%20Bhaktapur%2044800%2C%20Nepal!5e0!3m2!1sen!2suk!4v1698765432107!5m2!1sen!2suk" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                    </div>
+                    <div class="contact-form enhanced-animation">
+                        <h3>Send Us a Message</h3>
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" name="firstName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" name="lastName" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number (Optional)</label>
+                                <div style="display: flex; gap: 10px;">
+                                    <select class="form-control country-code" id="contactCountryCode" name="countryCode" style="flex: 0 0 120px;">
+                                        <option value="+977">+977 (NP)</option>
+                                        <option value="+1">+1 (US)</option>
+                                        <option value="+44">+44 (UK)</option>
+                                        <option value="+91">+91 (IN)</option>
+                                        <option value="+86">+86 (CN)</option>
+                                    </select>
+                                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="Phone Number (Optional)" style="flex: 1;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Company (Optional)</label>
+                                <input type="text" id="company" name="company" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" name="message" class="form-control" placeholder="Tell us about your product requirements, quantity needed, or any custom printing requests..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                            <div class="form-message" id="formMessage"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Sambic BioPack Industries</h3>
+                    <p>SUSTAINABLE PACKAGING FOR A GREENER PLANET</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                        <li><a href="#" class="nav-link" data-page="products">Products</a></li>
+                        <li><a href="#" class="nav-link" data-page="cart">Cart</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Products</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" class="nav-link" data-page="products">Paper Cups</a></li>
+                        <li><a href="#" class="nav-link" data-page="products">Straws</a></li>
+                        <li><a href="#" class="nav-link" data-page="products">Tissue Paper</a></li>
+                        <li><a href="#" class="nav-link" data-page="products">Plastic Plates</a></li>
+                        <li><a href="#" class="nav-link" data-page="products">Eco-Friendly Products</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Global Presence</h3>
+                    <p><strong>Nepal Headquarters:</strong> Lokanthali, Bhaktapur</p>
+                    <p><strong>International Contact:</strong> +977 9821 323334</p>
+                    <p><strong>Email:</strong> info@sambicbiopack.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Sambic BioPack Industries Pvt. Ltd. All Rights Reserved. | From Nature to Nations</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Order Notification -->
+    <div class="order-notification" id="orderNotification">
+        <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+        </div>
+        <div class="notification-content">
+            <h4>New Order Received!</h4>
+            <p id="notificationMessage">A customer has placed a new order.</p>
+        </div>
+        <button class="close-notification" id="closeNotification">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-button" id="chatToggle">
+            <i class="fas fa-comments"></i>
+        </div>
+        <div class="chat-container" id="chatContainer">
+            <div class="chat-header">
+                <h3>Sambic Assistant</h3>
+                <button class="close-chat" id="closeChat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    Hello! I'm Sambic Assistant. How can I help you today? You can ask me about our products, pricing, or company information.
+                </div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                Sambic Assistant is typing...
+            </div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Type your message...">
+                <button id="sendMessage">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Access Button -->
+    <div class="admin-access" id="adminAccess" style="display: none;">
+        <button class="admin-access-btn" id="adminToggle">
+            <i class="fas fa-user-shield"></i> Admin Panel
+        </button>
+    </div>
+    
+    <!-- Staff Access Button -->
+    <div class="staff-access" id="staffAccess" style="display: none;">
+        <button class="staff-access-btn" id="staffToggle">
+            <i class="fas fa-users"></i> Staff Panel
+        </button>
+    </div>
+    
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>Admin Panel - Website Management</h2>
+            <button class="close-admin" id="closeAdmin">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="admin-content" id="adminContent">
+            <!-- Admin content will be inserted here by JavaScript -->
+        </div>
+    </div>
+    
+    <!-- Staff Panel -->
+    <div class="staff-panel" id="staffPanel">
+        <div class="staff-header">
+            <h2>Staff Panel - Attendance Management</h2>
+            <button class="close-staff" id="closeStaff">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="staff-content" id="staffContent">
+            <!-- Staff content will be inserted here by JavaScript -->
+        </div>
+    </div>
+    
+    <!-- Inquiry Details Modal -->
+    <div class="inquiry-modal" id="inquiryModal">
+        <div class="modal-header">
+            <h3>Inquiry Details</h3>
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-content" id="modalContent">
+            <!-- Inquiry details will be inserted here by JavaScript -->
+        </div>
+    </div>
+    
+    <!-- Overlay for modals -->
+    <div class="overlay" id="overlay"></div>
+
+    <script>
+        // User data storage
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+        const currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const orders = JSON.parse(localStorage.getItem('orders')) || [];
+        
+        // DOM Elements
+        const authPanel = document.getElementById('authPanel');
+        const loginBtn = document.getElementById('loginBtn');
+        const closeAuth = document.getElementById('closeAuth');
+        const loginForm = document.getElementById('loginForm');
+        const signupPage = document.getElementById('signupPage');
+        const openSignupPage = document.getElementById('openSignupPage');
+        const closeSignupPage = document.getElementById('closeSignupPage');
+        const fullSignupForm = document.getElementById('fullSignupForm');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinksContainer = document.querySelector('.nav-links');
+        const cartCount = document.getElementById('cartCount');
+        const overlay = document.getElementById('overlay');
+        const adminAccess = document.getElementById('adminAccess');
+        const staffAccess = document.getElementById('staffAccess');
+        const adminPanel = document.getElementById('adminPanel');
+        const staffPanel = document.getElementById('staffPanel');
+        const closeAdmin = document.getElementById('closeAdmin');
+        const closeStaff = document.getElementById('closeStaff');
+        const adminToggle = document.getElementById('adminToggle');
+        const staffToggle = document.getElementById('staffToggle');
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartCount();
+            checkUserStatus();
+            initializeAnimations();
+            initializeEventListeners();
+            
+            // Show home page by default
+            showPage('home');
+        });
+        
+        // Initialize animations
+        function initializeAnimations() {
+            // Add particles to hero section
+            createParticles();
+            
+            // Animate elements on scroll
+            const animatedElements = document.querySelectorAll('.enhanced-animation, .feature-card, .product-card');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            animatedElements.forEach(el => observer.observe(el));
+        }
+        
+        // Create particles for hero section
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const size = Math.random() * 10 + 5;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 15;
+                const duration = Math.random() * 20 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Auth panel
+            loginBtn.addEventListener('click', () => {
+                authPanel.classList.add('active');
+                overlay.classList.add('active');
+            });
+            
+            closeAuth.addEventListener('click', () => {
+                authPanel.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+            
+            // Forms
+            loginForm.addEventListener('submit', handleLogin);
+            fullSignupForm.addEventListener('submit', handleFullSignup);
+            
+            // Admin and staff panels
+            adminToggle.addEventListener('click', () => {
+                adminPanel.classList.add('active');
+                overlay.classList.add('active');
+            });
+            
+            staffToggle.addEventListener('click', () => {
+                staffPanel.classList.add('active');
+                overlay.classList.add('active');
+            });
+            
+            closeAdmin.addEventListener('click', () => {
+                adminPanel.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+            
+            closeStaff.addEventListener('click', () => {
+                staffPanel.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+            
+            // Signup page
+            openSignupPage.addEventListener('click', (e) => {
+                e.preventDefault();
+                authPanel.classList.remove('active');
+                signupPage.classList.add('active');
+            });
+            
+            closeSignupPage.addEventListener('click', (e) => {
+                e.preventDefault();
+                signupPage.classList.remove('active');
+                authPanel.classList.add('active');
+            });
+            
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = link.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Close mobile menu if open
+                    navLinksContainer.classList.remove('active');
+                });
+            });
+            
+            // Mobile menu
+            mobileMenu.addEventListener('click', () => {
+                navLinksContainer.classList.toggle('active');
+            });
+            
+            // Overlay
+            overlay.addEventListener('click', () => {
+                authPanel.classList.remove('active');
+                adminPanel.classList.remove('active');
+                staffPanel.classList.remove('active');
+                signupPage.classList.remove('active');
+                overlay.classList.remove('active');
+            });
+            
+            // Product categories
+            const categoryBtns = document.querySelectorAll('.category-btn');
+            categoryBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const category = btn.getAttribute('data-category');
+                    switchCategory(category);
+                    
+                    // Update active button
+                    categoryBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+            
+            // Payment methods
+            const paymentMethods = document.querySelectorAll('.payment-method');
+            paymentMethods.forEach(method => {
+                method.addEventListener('click', () => {
+                    const methodType = method.getAttribute('data-method');
+                    switchPaymentMethod(methodType);
+                    
+                    // Update active method
+                    paymentMethods.forEach(m => m.classList.remove('active'));
+                    method.classList.add('active');
+                });
+            });
+            
+            // Checkout button
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', () => {
+                    document.getElementById('paymentSection').style.display = 'block';
+                    document.getElementById('orderHistory').style.display = 'block';
+                    renderOrders();
+                });
+            }
+            
+            // Place order button
+            const placeOrderBtn = document.getElementById('placeOrderBtn');
+            if (placeOrderBtn) {
+                placeOrderBtn.addEventListener('click', placeOrder);
+            }
+            
+            // Close notification
+            const closeNotification = document.getElementById('closeNotification');
+            if (closeNotification) {
+                closeNotification.addEventListener('click', () => {
+                    document.getElementById('orderNotification').classList.remove('active');
+                });
+            }
+            
+            // Chat functionality
+            initializeChat();
+            
+            // Contact form
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', handleContactForm);
+            }
+        }
+        
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Find user
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                // Store current user
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                
+                // Check user role and show appropriate panel
+                if (user.role === 'admin') {
+                    adminAccess.style.display = 'block';
+                    showNotification('Admin login successful!', 'success');
+                } else if (user.role === 'staff') {
+                    staffAccess.style.display = 'block';
+                    showNotification('Staff login successful!', 'success');
+                } else {
+                    showNotification('Login successful!', 'success');
+                }
+                
+                // Close auth panel
+                authPanel.classList.remove('active');
+                overlay.classList.remove('active');
+                
+                // Update UI
+                checkUserStatus();
+            } else {
+                showNotification('Invalid email or password!', 'error');
+            }
+        }
+        
+        // Handle full signup (in signup page)
+        function handleFullSignup(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('fullFirstName').value;
+            const lastName = document.getElementById('fullLastName').value;
+            const email = document.getElementById('fullEmail').value;
+            const countryCode = document.getElementById('fullCountryCode').value;
+            const phone = document.getElementById('fullPhone').value;
+            const password = document.getElementById('fullPassword').value;
+            const confirmPassword = document.getElementById('fullConfirmPassword').value;
+            
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match!', 'error');
+                return;
+            }
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                showNotification('User with this email already exists!', 'error');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                firstName,
+                lastName,
+                email,
+                phone: countryCode + phone,
+                password,
+                role: 'customer',
+                createdAt: new Date().toISOString()
+            };
+            
+            // Add to users array
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            
+            // Show success message
+            showNotification('Account created successfully!', 'success');
+            
+            // Close signup page and open login
+            signupPage.classList.remove('active');
+            authPanel.classList.add('active');
+            
+            // Clear form
+            fullSignupForm.reset();
+        }
+        
+        // Handle contact form
+        function handleContactForm(e) {
+            e.preventDefault();
+            
+            const formMessage = document.getElementById('formMessage');
+            
+            // Simulate form submission
+            formMessage.textContent = 'Thank you for your message! We will get back to you soon.';
+            formMessage.className = 'form-message success';
+            formMessage.style.display = 'block';
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Check user status and update UI
+        function checkUserStatus() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (currentUser) {
+                // Update login button to show user name
+                loginBtn.innerHTML = `<i class="fas fa-user"></i> ${currentUser.firstName}`;
+                
+                // Show appropriate access buttons based on role
+                if (currentUser.role === 'admin') {
+                    adminAccess.style.display = 'block';
+                } else if (currentUser.role === 'staff') {
+                    staffAccess.style.display = 'block';
+                }
+            } else {
+                // Reset login button
+                loginBtn.innerHTML = 'Login';
+                adminAccess.style.display = 'none';
+                staffAccess.style.display = 'none';
+            }
+        }
+        
+        // Show notification
+        function showNotification(message, type) {
+            const notification = document.getElementById('orderNotification');
+            const notificationMessage = document.getElementById('notificationMessage');
+            
+            notificationMessage.textContent = message;
+            notification.classList.add('active');
+            
+            // Auto hide after 5 seconds
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, 5000);
+        }
+        
+        // Show page
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Update active nav link
+            navLinks.forEach(link => {
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Update cart if on cart page
+            if (pageId === 'cart') {
+                updateCartDisplay();
+            }
+        }
+        
+        // Switch product category
+        function switchCategory(categoryId) {
+            const categoryContents = document.querySelectorAll('.category-content');
+            
+            categoryContents.forEach(content => {
+                if (content.id === categoryId) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        }
+        
+        // Switch payment method
+        function switchPaymentMethod(methodId) {
+            const paymentDetails = document.querySelectorAll('.payment-details');
+            
+            paymentDetails.forEach(detail => {
+                if (detail.id === `${methodId}Details`) {
+                    detail.classList.add('active');
+                } else {
+                    detail.classList.remove('active');
+                }
+            });
+        }
+        
+        // Cart functionality
+        function addToCart(name, code, price, nprPrice) {
+            const existingItem = cart.find(item => item.code === code);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    name,
+                    code,
+                    price,
+                    nprPrice,
+                    quantity: 1
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+            
+            showNotification(`${name} added to cart!`, 'success');
+        }
+        
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCount.textContent = totalItems;
+        }
+        
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const emptyCart = document.getElementById('emptyCart');
+            const subtotal = document.getElementById('subtotal');
+            const tax = document.getElementById('tax');
+            const total = document.getElementById('total');
+            const totalNPR = document.getElementById('totalNPR');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                emptyCart.style.display = 'block';
+                subtotal.textContent = '$0.00';
+                tax.textContent = '$0.00';
+                total.textContent = '$5.00';
+                totalNPR.textContent = 'NPR 0.00';
+                return;
+            }
+            
+            emptyCart.style.display = 'none';
+            
+            // Calculate totals
+            const subtotalValue = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const taxValue = subtotalValue * 0.1; // 10% tax
+            const totalValue = subtotalValue + taxValue + 5; // $5 shipping
+            const totalNPRValue = cart.reduce((sum, item) => sum + (item.nprPrice * item.quantity), 0) + 655; // NPR 655 shipping
+            
+            subtotal.textContent = `$${subtotalValue.toFixed(2)}`;
+            tax.textContent = `$${taxValue.toFixed(2)}`;
+            total.textContent = `$${totalValue.toFixed(2)}`;
+            totalNPR.textContent = `NPR ${totalNPRValue.toFixed(2)}`;
+            
+            // Render cart items
+            cartItemsContainer.innerHTML = '';
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.classList.add('cart-item');
+                cartItem.innerHTML = `
+                    <div class="cart-item-image">
+                        <img src="https://via.placeholder.com/100" alt="${item.name}">
+                    </div>
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <p>Product Code: ${item.code}</p>
+                    </div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn" onclick="updateQuantity(${index}, -1)">-</button>
+                        <input type="text" class="quantity-input" value="${item.quantity}" readonly>
+                        <button class="quantity-btn" onclick="updateQuantity(${index}, 1)">+</button>
+                    </div>
+                    <div class="cart-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
+                    <div class="cart-item-remove" onclick="removeFromCart(${index})">
+                        <i class="fas fa-trash"></i>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(cartItem);
+            });
+        }
+        
+        function updateQuantity(index, change) {
+            if (cart[index].quantity + change > 0) {
+                cart[index].quantity += change;
+                localStorage.setItem('cart', JSON.stringify(cart));
+                updateCartCount();
+                updateCartDisplay();
+            }
+        }
+        
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+        }
+        
+        function clearCart() {
+            cart.length = 0;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartCount();
+            updateCartDisplay();
+        }
+        
+        // Place order
+        function placeOrder() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!', 'error');
+                return;
+            }
+            
+            // Create order
+            const order = {
+                id: Date.now(),
+                items: [...cart],
+                total: document.getElementById('total').textContent,
+                totalNPR: document.getElementById('totalNPR').textContent,
+                status: 'pending',
+                date: new Date().toISOString()
+            };
+            
+            // Add to orders
+            orders.push(order);
+            localStorage.setItem('orders', JSON.stringify(orders));
+            
+            // Clear cart
+            clearCart();
+            
+            // Show success message
+            showNotification('Order placed successfully!', 'success');
+            
+            // Update orders display
+            renderOrders();
+        }
+        
+        // Render orders
+        function renderOrders() {
+            const ordersContainer = document.getElementById('ordersContainer');
+            
+            if (orders.length === 0) {
+                ordersContainer.innerHTML = '<p>No orders yet.</p>';
+                return;
+            }
+            
+            ordersContainer.innerHTML = '';
+            orders.forEach(order => {
+                const orderCard = document.createElement('div');
+                orderCard.classList.add('order-card');
+                
+                let statusClass = '';
+                switch (order.status) {
+                    case 'pending': statusClass = 'status-pending'; break;
+                    case 'processing': statusClass = 'status-processing'; break;
+                    case 'shipped': statusClass = 'status-shipped'; break;
+                    case 'delivered': statusClass = 'status-delivered'; break;
+                    case 'cancelled': statusClass = 'status-cancelled'; break;
+                }
+                
+                orderCard.innerHTML = `
+                    <div class="order-header">
+                        <h4>Order #${order.id}</h4>
+                        <span class="order-status ${statusClass}">${order.status}</span>
+                    </div>
+                    <div class="order-items">
+                        ${order.items.map(item => `
+                            <div class="order-item">
+                                <span>${item.name} (x${item.quantity})</span>
+                                <span>$${(item.price * item.quantity).toFixed(2)}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="order-summary">
+                        <div class="summary-item">
+                            <span>Total:</span>
+                            <span>${order.total}</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Total (NPR):</span>
+                            <span>${order.totalNPR}</span>
+                        </div>
+                    </div>
+                    <div class="order-actions">
+                        <button class="btn btn-outline" onclick="trackOrder(${order.id})">Track Order</button>
+                        <button class="btn" onclick="cancelOrder(${order.id})">Cancel Order</button>
+                    </div>
+                `;
+                
+                ordersContainer.appendChild(orderCard);
+            });
+        }
+        
+        // Initialize chat functionality
+        function initializeChat() {
+            const chatToggle = document.getElementById('chatToggle');
+            const chatContainer = document.getElementById('chatContainer');
+            const closeChat = document.getElementById('closeChat');
+            const sendMessage = document.getElementById('sendMessage');
+            const chatInput = document.getElementById('chatInput');
+            const chatMessages = document.getElementById('chatMessages');
+            const typingIndicator = document.getElementById('typingIndicator');
+            
+            chatToggle.addEventListener('click', () => {
+                chatContainer.classList.toggle('active');
+            });
+            
+            closeChat.addEventListener('click', () => {
+                chatContainer.classList.remove('active');
+            });
+            
+            sendMessage.addEventListener('click', sendChatMessage);
+            chatInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    sendChatMessage();
+                }
+            });
+            
+            function sendChatMessage() {
+                const message = chatInput.value.trim();
+                if (message === '') return;
+                
+                // Add user message
+                addMessage(message, 'user');
+                chatInput.value = '';
+                
+                // Show typing indicator
+                typingIndicator.classList.add('active');
+                
+                // Simulate bot response after delay
+                setTimeout(() => {
+                    typingIndicator.classList.remove('active');
+                    const botResponse = generateBotResponse(message);
+                    addMessage(botResponse, 'bot');
+                }, 1500);
+            }
+            
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+                messageDiv.textContent = text;
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+            
+            function generateBotResponse(message) {
+                const lowerMessage = message.toLowerCase();
+                
+                if (lowerMessage.includes('product') || lowerMessage.includes('item')) {
+                    return "We offer a wide range of paper products including paper cups, straws, tissue paper, and plastic plates. All our products are eco-friendly and sustainably sourced.";
+                } else if (lowerMessage.includes('price') || lowerMessage.includes('cost')) {
+                    return "Our pricing varies based on product type, quantity, and customization. Paper cups start at $12.99 (NPR 1,699), straws at $8.99 (NPR 1,179), tissue paper at $6.99 (NPR 915), and plastic plates at $15.99 (NPR 2,095).";
+                } else if (lowerMessage.includes('order') || lowerMessage.includes('purchase')) {
+                    return "You can place an order by browsing our products, adding items to your cart, and proceeding to checkout. We accept various payment methods including credit cards, PayPal, eSewa, and Khalti.";
+                } else if (lowerMessage.includes('shipping') || lowerMessage.includes('delivery')) {
+                    return "We offer shipping within Nepal and international shipping to select countries. Standard shipping takes 3-5 business days within Nepal and 7-14 days internationally. Express options are available.";
+                } else if (lowerMessage.includes('contact') || lowerMessage.includes('email') || lowerMessage.includes('phone')) {
+                    return "You can reach us at info@sambicbiopack.com or call us at +977 980-7674741 (Domestic) or +447821323334 (International). Our business hours are Sunday-Friday, 9:00 AM - 6:00 PM.";
+                } else if (lowerMessage.includes('sustainability') || lowerMessage.includes('eco') || lowerMessage.includes('environment')) {
+                    return "Sustainability is at the core of our business. We use recycled materials, minimize waste in production, and create products designed for multiple uses. Our commitment is to reduce, reuse, and recycle.";
+                } else {
+                    return "I'm here to help! You can ask me about our products, pricing, ordering process, shipping, or company information. How can I assist you today?";
+                }
+            }
+        }
+        
+        // Make functions globally available
+        window.addToCart = addToCart;
+        window.updateQuantity = updateQuantity;
+        window.removeFromCart = removeFromCart;
+        window.clearCart = clearCart;
+        window.trackOrder = function(orderId) {
+            showNotification(`Tracking order #${orderId}...`, 'info');
+        };
+        window.cancelOrder = function(orderId) {
+            const orderIndex = orders.findIndex(o => o.id === orderId);
+            if (orderIndex !== -1) {
+                orders[orderIndex].status = 'cancelled';
+                localStorage.setItem('orders', JSON.stringify(orders));
+                renderOrders();
+                showNotification(`Order #${orderId} has been cancelled.`, 'success');
+            }
+        };
+    </script>
+</body>
+</html>
